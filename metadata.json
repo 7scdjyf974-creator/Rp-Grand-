@@ -1,0 +1,6 @@
+{
+  "name": "RP Grand — Türkiye Roleplay Portalı",
+  "description": "Türkiye'nin yeni nesil GTA roleplay evreni: canlı sunucular, resmi kamu organizasyonları, etkinlik takvimi ve dijital vatandaşlık kartı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

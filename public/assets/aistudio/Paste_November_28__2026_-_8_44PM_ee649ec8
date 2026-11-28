@@ -1,0 +1,743 @@
+<!-- ... existing code ... -->
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#ana-sayfa" class="text-sm font-semibold text-gray-200 hover:text-grnd-orange transition-colors">Ana Sayfa</a>
+                    <a href="#sunucular" class="text-sm font-semibold text-gray-200 hover:text-grnd-orange transition-colors">Sunucular</a>
+                    <a href="#organizasyonlar" class="text-sm font-semibold text-gray-200 hover:text-grnd-orange transition-colors">Organizasyonlar</a>
+                    <a href="#program-ekleme" class="text-sm font-semibold text-gray-200 hover:text-grnd-orange transition-colors">Program Ekle</a>
+                    <a href="#baslangic-rehberi" class="text-sm font-semibold text-gray-200 hover:text-grnd-orange transition-colors">Vatandaşlık Kartı</a>
+                </nav>
+
+                <!-- Action Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openAuthModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white grnd-gradient-bg hover:opacity-95 shadow-lg shadow-purple-600/30 transition-all active:scale-95 cursor-pointer">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span>Oyuna Başla / Kayıt Ol</span>
+                    </button>
+
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobile-menu-btn" aria-label="Menüyü Aç" class="md:hidden p-3 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10">
+                        <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0E0E1A]/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-2">
+            <a href="#ana-sayfa" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-gray-200 hover:bg-white/5 hover:text-grnd-orange">Ana Sayfa</a>
+            <a href="#sunucular" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-gray-200 hover:bg-white/5 hover:text-grnd-orange">Canlı Sunucular</a>
+            <a href="#organizasyonlar" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-gray-200 hover:bg-white/5 hover:text-grnd-orange">Organizasyonlar</a>
+            <a href="#program-ekleme" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-gray-200 hover:bg-white/5 hover:text-grnd-orange">Program Ekleme</a>
+            <a href="#baslangic-rehberi" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-gray-200 hover:bg-white/5 hover:text-grnd-orange">Vatandaşlık Kartı</a>
+            <div class="pt-2">
+                <button onclick="closeMobileMenu(); openAuthModal();" class="w-full py-3.5 rounded-xl font-bold text-white grnd-gradient-bg shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Oyuna Başla / Kayıt Ol</span>
+                </button>
+            </div>
+        </div>
+    </header>
+<!-- ... existing code ... -->
+                    <!-- Primary & Secondary CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#organizasyonlar" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-extrabold text-base text-white grnd-gradient-bg hover:opacity-95 shadow-xl shadow-purple-700/30 flex items-center justify-center gap-3 transition-transform active:scale-95">
+                            <i class="fa-solid fa-building-shield text-lg"></i>
+                            <span>Organizasyonlara Katıl</span>
+                        </a>
+                        <button onclick="openTrailerModal()" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base text-white glass-panel hover:bg-white/10 border border-white/15 flex items-center justify-center gap-3 transition-all cursor-pointer">
+                            <span class="w-8 h-8 rounded-full bg-grnd-orange/20 text-grnd-orange flex items-center justify-center">
+                                <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                            </span>
+                            <span>Fragmanı İzle</span>
+                        </button>
+                    </div>
+<!-- ... existing code ... -->
+            <!-- Servers Grid -->
+            <div id="servers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated dynamically via JS for interactive ping/player updates -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. DEVLET & KAMU ORGANİZASYONLARI ==================== -->
+    <section id="organizasyonlar" class="py-20 relative bg-[#0E0E1A]/80 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-purple-400">Resmi Kurumlar & Kariyer</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">
+                    ORGANİZASYONLAR
+                </h2>
+                <p class="text-sm sm:text-base text-gray-400">
+                    Şehrin yönetiminde, güvenliğinde veya sağlık sisteminde söz sahibi ol. Bir organizasyon seçerek görev detaylarını incele ve anında başvuru yap!
+                </p>
+            </div>
+
+            <!-- 4 Selectable Organization Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10" id="org-tabs">
+                <button onclick="selectOrgTab('belediye')" data-org="belediye" class="org-tab-btn tab-active p-5 rounded-2xl border border-white/10 flex flex-col items-center text-center gap-2.5 transition-all cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-xl tracking-wide">BELEDİYE</div>
+                        <div class="text-[11px] opacity-85 font-medium">Şehir Yönetimi & Maliye</div>
+                    </div>
+                </button>
+
+                <button onclick="selectOrgTab('fbi')" data-org="fbi" class="org-tab-btn glass-panel p-5 rounded-2xl border border-white/10 text-gray-300 hover:text-white flex flex-col items-center text-center gap-2.5 transition-all cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-xl tracking-wide">FBI</div>
+                        <div class="text-[11px] text-gray-400 font-medium">Federal İstihbarat Bürosu</div>
+                    </div>
+                </button>
+
+                <button onclick="selectOrgTab('polis')" data-org="polis" class="org-tab-btn glass-panel p-5 rounded-2xl border border-white/10 text-gray-300 hover:text-white flex flex-col items-center text-center gap-2.5 transition-all cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-xl tracking-wide">POLİS</div>
+                        <div class="text-[11px] text-gray-400 font-medium">Emniyet & Asayiş Şube</div>
+                    </div>
+                </button>
+
+                <button onclick="selectOrgTab('hastane')" data-org="hastane" class="org-tab-btn glass-panel p-5 rounded-2xl border border-white/10 text-gray-300 hover:text-white flex flex-col items-center text-center gap-2.5 transition-all cursor-pointer">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-truck-medical"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-xl tracking-wide">HASTANE</div>
+                        <div class="text-[11px] text-gray-400 font-medium">Merkez Sağlık & Acil EMS</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Dynamic Selected Organization Details + Quick Application Form -->
+            <div id="org-showcase" class="glass-panel rounded-3xl p-6 sm:p-10 border border-white/10 shadow-2xl transition-all duration-300">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. PROGRAM EKLEME & ETKİNLİK TAKVİMİ ==================== -->
+    <section id="program-ekleme" class="py-20 relative border-t border-white/5 overflow-hidden">
+        <div class="absolute -left-24 top-1/4 w-96 h-96 bg-grnd-purple/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-grnd-orange">Organizasyon & Etkinlik Planlayıcı</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white">
+                    PROGRAM EKLEME VE TAKVİM
+                </h2>
+                <p class="text-sm sm:text-base text-gray-400">
+                    Belediye duyuruları, FBI operasyonları, Polis devriyeleri veya Hastane seminerleri için yeni program oluştur ve canlı takvimde yayınla.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Add New Program Form -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-11 h-11 rounded-xl grnd-gradient-bg flex items-center justify-center text-white text-lg shadow-lg">
+                            <i class="fa-solid fa-calendar-plus"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-white">YENİ PROGRAM EKLE</h3>
+                            <p class="text-xs text-gray-400">Tüm sunucu takvimine anında yansır</p>
+                        </div>
+                    </div>
+
+                    <form id="program-form" onsubmit="addProgram(event)" class="space-y-4">
+                        <div>
+                            <label for="prog-title" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                                Program Başlığı
+                            </label>
+                            <input type="text" id="prog-title" required maxlength="60" placeholder="Örn: Haftalık Emniyet Genel Devriyesi"
+                                class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-grnd-orange font-medium">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="prog-org" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                                    Organizasyon Seçimi
+                                </label>
+                                <select id="prog-org"
+                                    class="w-full px-3.5 py-3 rounded-xl bg-black/50 border border-white/15 text-white text-sm focus:outline-none focus:border-grnd-purple font-semibold">
+                                    <option value="Belediye">Belediye</option>
+                                    <option value="FBI">FBI</option>
+                                    <option value="Polis">Polis</option>
+                                    <option value="Hastane">Hastane</option>
+                                    <option value="Genel">Genel Sunucu</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="prog-datetime" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                                    Tarih & Saat
+                                </label>
+                                <input type="datetime-local" id="prog-datetime" required
+                                    class="w-full px-3.5 py-3 rounded-xl bg-black/50 border border-white/15 text-white text-sm focus:outline-none focus:border-grnd-orange font-medium">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="prog-desc" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+                                Program Açıklaması & Konum
+                            </label>
+                            <textarea id="prog-desc" rows="3" required maxlength="220" placeholder="Toplanma noktası, katılım şartları ve program akışını yazın..."
+                                class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-grnd-purple font-medium resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl font-extrabold text-sm text-white grnd-gradient-bg hover:opacity-95 shadow-lg shadow-purple-700/25 flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Programı Listeye Ekle</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Filterable Live Program List -->
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- Filter Pills -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 glass-panel p-3.5 rounded-2xl border border-white/10">
+                        <div class="flex flex-wrap items-center gap-1.5" id="program-filters">
+                            <button onclick="filterPrograms('Tümü')" data-filter="Tümü" class="prog-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-grnd-orange text-black transition-all cursor-pointer">Tümü</button>
+                            <button onclick="filterPrograms('Belediye')" data-filter="Belediye" class="prog-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all cursor-pointer">Belediye</button>
+                            <button onclick="filterPrograms('FBI')" data-filter="FBI" class="prog-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all cursor-pointer">FBI</button>
+                            <button onclick="filterPrograms('Polis')" data-filter="Polis" class="prog-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all cursor-pointer">Polis</button>
+                            <button onclick="filterPrograms('Hastane')" data-filter="Hastane" class="prog-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all cursor-pointer">Hastane</button>
+                            <button onclick="filterPrograms('Genel')" data-filter="Genel" class="prog-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/5 text-gray-300 hover:bg-white/10 transition-all cursor-pointer">Genel</button>
+                        </div>
+                        <span id="program-count-badge" class="text-xs font-bold text-gray-400 px-2">0 Program</span>
+                    </div>
+
+                    <!-- Programs Container -->
+                    <div id="programs-list" class="space-y-4">
+                        <!-- Dynamically rendered programs -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. İNTERAKTİF BAŞLANGIÇ & VATANDAŞLIK KARTI OLUŞTURUCU ==================== -->
+    <section id="baslangic-rehberi" class="py-20 relative bg-[#0E0E1A]/90 border-t border-white/5 overflow-hidden">
+<!-- ... existing code ... -->
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">
+                            Başlangıç Organizasyonu & Hediye Paketi
+                        </span>
+                        <div class="grid grid-cols-2 gap-3" id="faction-selector">
+                            <button type="button" onclick="setCardFaction('Belediye Personeli', '50.000$ + Resmi Makam Aracı', 'BELEDIYE26')"
+                                class="faction-btn active-faction p-3.5 rounded-xl border border-grnd-orange bg-grnd-orange/15 text-left transition-all cursor-pointer">
+                                <div class="text-sm font-bold text-white">Belediye</div>
+                                <div class="text-[11px] text-grnd-orange font-semibold">+50.000$ Şehir Fonu</div>
+                            </button>
+                            <button type="button" onclick="setCardFaction('FBI Özel Ajanı', 'Şifreli Telsiz + Zırhlı Araç + 45.000$', 'FBI2026')"
+                                class="faction-btn p-3.5 rounded-xl border border-white/10 bg-black/30 hover:border-white/25 text-left transition-all cursor-pointer">
+                                <div class="text-sm font-bold text-white">FBI</div>
+                                <div class="text-[11px] text-purple-400 font-semibold">İstihbarat Paketi</div>
+                            </button>
+                            <button type="button" onclick="setCardFaction('Emniyet Polisi', 'Devriye Kiti + Çelik Yelek + 40.000$', 'POLIS2026')"
+                                class="faction-btn p-3.5 rounded-xl border border-white/10 bg-black/30 hover:border-white/25 text-left transition-all cursor-pointer">
+                                <div class="text-sm font-bold text-white">Polis</div>
+                                <div class="text-[11px] text-grnd-orange font-semibold">Asayiş Ekipman Seti</div>
+                            </button>
+                            <button type="button" onclick="setCardFaction('Hastane Doktoru', 'Acil Müdahale Çantası + 45.000$', 'HASTANE26')"
+                                class="faction-btn p-3.5 rounded-xl border border-white/10 bg-black/30 hover:border-white/25 text-left transition-all cursor-pointer">
+                                <div class="text-sm font-bold text-white">Hastane</div>
+                                <div class="text-[11px] text-purple-400 font-semibold">EMS Sağlık Bonusu</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+<!-- ... existing code ... -->
+                            <!-- Card Body Details -->
+                            <div class="grid grid-cols-2 gap-4 mb-6">
+                                <div>
+                                    <div class="text-[11px] uppercase tracking-wider text-gray-400">Vatandaş Adı</div>
+                                    <div id="preview-char-name" class="font-display font-bold text-xl sm:text-2xl text-white truncate">Poyraz Karayel</div>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] uppercase tracking-wider text-gray-400">Kayıtlı Şehir</div>
+                                    <div id="preview-char-city" class="font-display font-bold text-lg sm:text-xl text-grnd-orange">TR-01 İSTANBUL</div>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] uppercase tracking-wider text-gray-400">Seçilen Kurum</div>
+                                    <div id="preview-char-faction" class="text-sm font-bold text-purple-300">Belediye Personeli</div>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] uppercase tracking-wider text-gray-400">Başlangıç Hediyesi</div>
+                                    <div id="preview-char-bonus" class="text-sm font-bold text-gray-100">50.000$ + Resmi Makam Aracı</div>
+                                </div>
+                            </div>
+
+                            <!-- Promo Code Copy Bar -->
+                            <div class="bg-white/5 border border-dashed border-grnd-orange/60 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                                <div>
+                                    <div class="text-[11px] text-gray-400 uppercase font-semibold">Oyun İçi Promosyon Kodun (/kod)</div>
+                                    <div id="preview-promo-code" class="font-mono font-extrabold text-xl tracking-widest text-grnd-orange">BELEDIYE26</div>
+                                </div>
+                                <button onclick="copyPromoCode()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-grnd-orange hover:bg-amber-500 text-black font-extrabold text-sm flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Kodu Kopyala</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+<!-- ... existing code ... -->
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="closeTrailerModal(); document.getElementById('organizasyonlar').scrollIntoView({behavior:'smooth'})" class="px-6 py-3 rounded-xl font-bold text-sm text-white grnd-gradient-bg cursor-pointer">
+                        Organizasyonları İncele
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+<!-- ... existing code ... -->
+        // 5. Organizations Interactive System (Belediye, FBI, Polis, Hastane)
+        const organizationsData = {
+            belediye: {
+                name: 'BELEDİYE (Şehir Yönetimi)',
+                badge: 'KAMU YÖNETİMİ & MALİYE',
+                title: 'Şehrin Yasalarını ve Ekonomisini Yönet',
+                desc: 'RP Grand Büyükşehir Belediyesi; şehir vergilerini, işletme ruhsatlarını, hukuk sistemini ve toplumsal etkinlikleri düzenleyen en üst sivil yönetim kurumudur.',
+                duties: [
+                    'Şirket, galeri ve işletme ruhsatlarının onaylanması',
+                    'Avukatlık, savcılık ve adliye duruşmalarının yürütülmesi',
+                    'Şehir içi sosyal etkinliklerin ve bütçe desteklerinin planlanması'
+                ],
+                ranks: 'Stajyer Memur → Ruhsat Uzmanı → Avukat → Başsavcı → Belediye Başkanı',
+                salary: 'Saatlik 18.500$ + Ruhsat Harç Payı',
+                requirements: 'En az 5. Seviye • Temiz Adli Sicil • Etkili İletişim',
+                icon: 'fa-landmark',
+                accent: 'text-grnd-orange'
+            },
+            fbi: {
+                name: 'FBI (Federal İstihbarat Bürosu)',
+                badge: 'GİZLİ OPERASYON & İSTİHBARAT',
+                title: 'Organize Suç Örgütlerini Çökert',
+                desc: 'FBI; yüksek profilli mafya yapılanmalarını, yolsuzlukları, kaçakçılık ağlarını ve ulusal tehditleri gizli soruşturmalarla ortaya çıkaran elit istihbarat birimidir.',
+                duties: [
+                    'Gizli kimlik (undercover) operasyonları ve delil toplama',
+                    'Büyük banka soygunları ve rehine kurtarma müdahaleleri',
+                    'Diğer devlet kurumları arası üst düzey güvenlik koordinasyonu'
+                ],
+                ranks: 'Aday Ajan → Saha Ajanı → Özel Ajan → Birim Şefi → FBI Direktörü',
+                salary: 'Saatlik 24.000$ + Operasyon Başarı Primi',
+                requirements: 'En az 10. Seviye • Silah & Sürüş Lisansı • Disiplinli RP',
+                icon: 'fa-user-secret',
+                accent: 'text-purple-400'
+            },
+            polis: {
+                name: 'POLİS (Emniyet Genel Müdürlüğü)',
+                badge: 'ASAYİŞ, TRAFİK & ÖZEL HAREKAT',
+                title: 'Sokaklarda Huzur ve Güvenliği Sağla',
+                desc: 'Emniyet teşkilatı; 7/24 şehir devriyeleri, trafik denetimleri, acil 112 çağrılarına müdahale ve Özel Harekat (PÖH) baskınları ile şehrin temel güvenlik kalkanıdır.',
+                duties: [
+                    'Şehir içi ve otoban devriyeleri ile trafik kontrolü',
+                    'Acil ihbarlara hızlı müdahale ve şüpheli takibi',
+                    'Özel Harekat (PÖH) ile yüksek riskli baskın operasyonları'
+                ],
+                ranks: 'Polis Memuru → Komiser Yardımcısı → Başkomiser → Emniyet Müdürü',
+                salary: 'Saatlik 20.000$ + Ceza & Yakalama Bonusu',
+                requirements: 'En az 4. Seviye • Sürücü Belgesi • Aktif Sesli Telsiz',
+                icon: 'fa-shield-halved',
+                accent: 'text-sky-400'
+            },
+            hastane: {
+                name: 'HASTANE (Merkez Sağlık & EMS)',
+                badge: 'ACİL TIP & HAYAT KURTARMA',
+                title: 'Her Saniye Önemli: Hayat Kurtar',
+                desc: 'Merkez Devlet Hastanesi ve Acil Sağlık Hizmetleri (EMS); yaralı vatandaşlara olay yerinde ilk yardım, ameliyatlar, sağlık raporları ve ilaç tedariki sağlar.',
+                duties: [
+                    'Ambulans ve hava ambulansı ile acil çağrılara müdahale',
+                    'Ameliyathane operasyonları ve yoğun bakım tedavileri',
+                    'Ehliyet ve silah ruhsatı için resmi sağlık raporu düzenleme'
+                ],
+                ranks: 'Acil Tıp Teknisyeni → Pratisyen Hekim → Uzman Cerrah → Başhekim',
+                salary: 'Saatlik 21.500$ + Tedavi & Reçete Geliri',
+                requirements: 'En az 3. Seviye • Sabırlı & Yardımsever RP Yaklaşımı',
+                icon: 'fa-truck-medical',
+                accent: 'text-rose-400'
+            }
+        };
+
+        let currentSelectedOrg = 'belediye';
+
+        function selectOrgTab(key) {
+            currentSelectedOrg = key;
+            document.querySelectorAll('.org-tab-btn').forEach(btn => {
+                if (btn.dataset.org === key) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('glass-panel', 'text-gray-300');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('glass-panel', 'text-gray-300');
+                }
+            });
+
+            const org = organizationsData[key];
+            const showcase = document.getElementById('org-showcase');
+
+            showcase.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Info -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="px-3 py-1 rounded-lg text-xs font-extrabold tracking-wider bg-white/5 ${org.accent}">
+                                ${org.badge}
+                            </span>
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-400">
+                                Alımlar Açık
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-2xl sm:text-4xl text-white">
+                            ${org.title}
+                        </h3>
+                        <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                            ${org.desc}
+                        </p>
+
+                        <div class="space-y-2.5 pt-1">
+                            <div class="text-xs font-bold uppercase tracking-wider text-gray-400">Temel Görev ve Yetkiler</div>
+                            ${org.duties.map(duty => `
+                                <div class="flex items-center gap-3 text-sm text-gray-200">
+                                    <span class="w-6 h-6 rounded-full bg-grnd-orange/20 text-grnd-orange flex items-center justify-center shrink-0 text-xs">
+                                        <i class="fa-solid fa-check"></i>
+                                    </span>
+                                    <span>${duty}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <div class="bg-black/40 rounded-2xl p-4 border border-white/10">
+                                <div class="text-[11px] text-gray-400 uppercase font-bold">Maaş & Ek Gelir</div>
+                                <div class="text-sm font-extrabold text-grnd-orange mt-1">${org.salary}</div>
+                            </div>
+                            <div class="bg-black/40 rounded-2xl p-4 border border-white/10">
+                                <div class="text-[11px] text-gray-400 uppercase font-bold">Katılım Şartları</div>
+                                <div class="text-sm font-bold text-white mt-1">${org.requirements}</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10 text-xs text-gray-300">
+                            <span class="font-bold text-purple-300">Rütbe Hiyerarşisi:</span> ${org.ranks}
+                        </div>
+                    </div>
+
+                    <!-- Right Quick Application Form -->
+                    <div class="lg:col-span-5 bg-black/45 rounded-2xl p-6 border border-white/10 space-y-4">
+                        <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+                            <div class="w-12 h-12 rounded-xl grnd-gradient-bg flex items-center justify-center text-white text-xl shrink-0">
+                                <i class="fa-solid ${org.icon}"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-xl text-white">${org.name}</h4>
+                                <p class="text-xs text-gray-400">Hızlı Personel Başvuru Formu</p>
+                            </div>
+                        </div>
+
+                        <form onsubmit="submitOrgApplication(event, '${org.name}')" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-300 mb-1">Oyun İçi Karakter Adı</label>
+                                <input type="text" required placeholder="Örn: Kartal Yılmaz"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-grnd-orange">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-300 mb-1">Discord Kullanıcı Adı / Oyun ID</label>
+                                <input type="text" required placeholder="Örn: kartal#1903 veya ID: 4821"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-grnd-purple">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-300 mb-1">Kısa Deneyim Notu</label>
+                                <input type="text" required placeholder="Örn: 2 yıllık RP tecrübem var, aktifim."
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-grnd-orange">
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl font-extrabold text-sm text-white grnd-gradient-bg hover:opacity-95 shadow-lg transition-transform active:scale-95 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane mr-1.5"></i> Başvuruyu Gönder
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitOrgApplication(e, orgName) {
+            e.preventDefault();
+            e.target.reset();
+            showToast(`${orgName} için başvurunuz alındı! İnsan kaynakları ekibi Discord üzerinden dönüş yapacaktır.`, 'success');
+        }
+
+        // 6. Program Ekleme & Yönetimi (localStorage destekli)
+        const STORAGE_KEY = 'rp_grand_programs_v1';
+
+        const defaultPrograms = [
+            {
+                id: 101,
+                title: 'Büyükşehir Belediye Meclisi & Esnaf Destek Toplantısı',
+                org: 'Belediye',
+                datetime: '2026-11-29T20:00',
+                desc: 'Belediye binası konferans salonunda yeni vergi indirimleri ve iş yeri ruhsat teşvikleri açıklanacaktır.'
+            },
+            {
+                id: 102,
+                title: 'Ortak Şehir Güvenliği ve Kaçakçılık Önleme Tatbikatı',
+                org: 'FBI',
+                datetime: '2026-11-29T21:30',
+                desc: 'FBI ve Emniyet birimlerinin ortak katılımıyla liman bölgesinde yüksek güvenlikli saha tatbikatı.'
+            },
+            {
+                id: 103,
+                title: 'Gece Otoban Hız ve Modifiye Denetimi',
+                org: 'Polis',
+                datetime: '2026-11-30T22:00',
+                desc: 'TR-01 İstanbul ana arterlerinde trafik güvenliği için radar ve plaka kontrolleri gerçekleştirilecektir.'
+            },
+            {
+                id: 104,
+                title: 'Ücretsiz İlk Yardım Eğitimi ve Genel Sağlık Taraması',
+                org: 'Hastane',
+                datetime: '2026-12-01T19:00',
+                desc: 'Merkez Hastane bahçesinde tüm vatandaşlara ücretsiz sağlık raporu ve temel ilk yardım semineri.'
+            }
+        ];
+
+        let programsList = [];
+        let activeProgramFilter = 'Tümü';
+
+        function loadPrograms() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    programsList = JSON.parse(saved);
+                } else {
+                    programsList = [...defaultPrograms];
+                    savePrograms();
+                }
+            } catch (err) {
+                programsList = [...defaultPrograms];
+            }
+        }
+
+        function savePrograms() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(programsList));
+            } catch (err) {
+                // Ignore storage quota errors in restricted modes
+            }
+        }
+
+        function getOrgBadgeStyle(org) {
+            switch (org) {
+                case 'Belediye':
+                    return 'bg-grnd-orange/20 text-grnd-orange border-grnd-orange/40';
+                case 'FBI':
+                    return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+                case 'Polis':
+                    return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+                case 'Hastane':
+                    return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+                default:
+                    return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+            }
+        }
+
+        function formatTurkishDateTime(dtStr) {
+            if (!dtStr) return 'Tarih Belirtilmedi';
+            const dateObj = new Date(dtStr);
+            if (isNaN(dateObj.getTime())) return dtStr;
+            return dateObj.toLocaleString('tr-TR', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function renderPrograms() {
+            const container = document.getElementById('programs-list');
+            const badge = document.getElementById('program-count-badge');
+
+            const filtered = activeProgramFilter === 'Tümü'
+                ? programsList
+                : programsList.filter(item => item.org === activeProgramFilter);
+
+            badge.textContent = `${filtered.length} Program`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="glass-panel rounded-3xl p-8 text-center border border-white/10">
+                        <i class="fa-regular fa-calendar-xmark text-3xl text-gray-500 mb-3"></i>
+                        <div class="text-base font-bold text-gray-300">Bu kategoride henüz planlanmış program bulunmuyor.</div>
+                        <p class="text-xs text-gray-400 mt-1">Sol taraftaki formu kullanarak hemen yeni bir program ekleyebilirsiniz.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(prog => `
+                <div class="glass-panel glass-panel-hover rounded-2xl p-5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-lg text-xs font-extrabold border ${getOrgBadgeStyle(prog.org)}">
+                                ${prog.org}
+                            </span>
+                            <span class="text-xs font-semibold text-gray-400 flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock text-grnd-orange"></i>
+                                ${formatTurkishDateTime(prog.datetime)}
+                            </span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-white">${prog.title}</h4>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">${prog.desc}</p>
+                    </div>
+
+                    <button onclick="deleteProgram(${prog.id})" title="Programı Sil"
+                        class="self-end sm:self-center px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-white/10 text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Sil</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addProgram(e) {
+            e.preventDefault();
+            const title = document.getElementById('prog-title').value.trim();
+            const org = document.getElementById('prog-org').value;
+            const datetime = document.getElementById('prog-datetime').value;
+            const desc = document.getElementById('prog-desc').value.trim();
+
+            if (!title || !datetime || !desc) return;
+
+            const newProgram = {
+                id: Date.now(),
+                title,
+                org,
+                datetime,
+                desc
+            };
+
+            programsList.unshift(newProgram);
+            savePrograms();
+            renderPrograms();
+
+            e.target.reset();
+            setDefaultProgramDateTime();
+            showToast(`"${title}" (${org}) program takvimine eklendi!`, 'success');
+        }
+
+        function deleteProgram(id) {
+            programsList = programsList.filter(p => p.id !== id);
+            savePrograms();
+            renderPrograms();
+            showToast('Program takvimden kaldırıldı.', 'info');
+        }
+
+        function filterPrograms(category) {
+            activeProgramFilter = category;
+            document.querySelectorAll('.prog-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-grnd-orange', 'text-black');
+                    btn.classList.remove('bg-white/5', 'text-gray-300');
+                } else {
+                    btn.classList.remove('bg-grnd-orange', 'text-black');
+                    btn.classList.add('bg-white/5', 'text-gray-300');
+                }
+            });
+            renderPrograms();
+        }
+
+        function setDefaultProgramDateTime() {
+            const dtInput = document.getElementById('prog-datetime');
+            if (dtInput && !dtInput.value) {
+                const now = new Date();
+                now.setHours(now.getHours() + 2, 0, 0, 0);
+                const localISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+                dtInput.value = localISO;
+            }
+        }
+
+        // 7. Interactive Citizen ID & Promo Code Generator
+        function updateCitizenCard() {
+            const nameInput = document.getElementById('char-name').value.trim();
+            const cityInput = document.getElementById('char-city').value;
+
+            document.getElementById('preview-char-name').textContent = nameInput || 'İsimsiz Vatandaş';
+            document.getElementById('preview-char-city').textContent = cityInput;
+        }
+
+        function setCardFaction(factionName, bonusDesc, promoCode) {
+            document.getElementById('preview-char-faction').textContent = factionName;
+            document.getElementById('preview-char-bonus').textContent = bonusDesc;
+            document.getElementById('preview-promo-code').textContent = promoCode;
+
+            document.querySelectorAll('.faction-btn').forEach(btn => {
+                btn.classList.remove('border-grnd-orange', 'bg-grnd-orange/15');
+                btn.classList.add('border-white/10', 'bg-black/30');
+            });
+            event.currentTarget.classList.remove('border-white/10', 'bg-black/30');
+            event.currentTarget.classList.add('border-grnd-orange', 'bg-grnd-orange/15');
+        }
+
+        function copyPromoCode() {
+            const code = document.getElementById('preview-promo-code').textContent;
+            copyToClipboard(code, `Promosyon kodu kopyalandı: ${code} — Oyunda /kod yazarak aktif edebilirsin!`);
+        }
+
+        // 8. Modals
+        function openAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleAccountRegister(e) {
+            e.preventDefault();
+            closeAuthModal();
+            showToast('Hesabınız başarıyla oluşturuldu! 50.000$ başlangıç bonusu tanımlandı.', 'success');
+        }
+
+        function openTrailerModal() {
+            const modal = document.getElementById('trailer-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTrailerModal() {
+            const modal = document.getElementById('trailer-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Initialize Page Sections on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderServers();
+            selectOrgTab('belediye');
+            loadPrograms();
+            setDefaultProgramDateTime();
+            renderPrograms();
+        });
+    </script>
+</body>
+</html>
